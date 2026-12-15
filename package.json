@@ -1,6 +1,6 @@
 {
   "name": "task-coordinate",
-  "productName": "重要性排序",
+  "productName": "任务优先级",
   "version": "4.0.0",
   "main": "main.js",
   "private": true,

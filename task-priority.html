@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>重要性排序</title>
+<title>任务优先级</title>
 
 <!-- TASKCOORDINATE-DROP-DOWN-V2 BEGIN -->
 <!-- TASKCOORDINATE-DROP-DOWN-V3 -->
@@ -450,7 +450,7 @@ button.brand:disabled{opacity:1;cursor:default}
       <rect x="11.5" y="11.5" width="7.5" height="7.5" rx="2.1" opacity=".73"/>
       <path d="m11.6 4.8 2.2 2.3 4.9-5.2" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
-    <span>重要性排序</span><span id="dockCount"></span><i data-icon="chevron"></i>
+    <span>任务优先级</span><span id="dockCount"></span><i data-icon="chevron"></i>
   </button>
 </header>
 <main class="shell" id="workspace">
@@ -478,7 +478,7 @@ button.brand:disabled{opacity:1;cursor:default}
         <button type="button" id="applySize" aria-label="应用并记住尺寸" title="应用并记住尺寸"><i data-icon="check"></i></button>
       </div>
     </div>
-    <button id="exitDock" type="button"><i data-icon="exit"></i>退出重要性排序</button>
+    <button id="exitDock" type="button"><i data-icon="exit"></i>退出任务优先级</button>
   </div>
   <input type="file" accept=".json,application/json" id="backupFile" class="hidden" aria-label="选择任务备份文件">
   <div class="toast" id="doneToast" role="status" hidden><span>已完成</span><span id="doneName"></span><button type="button" id="undoDone">撤回</button></div>
@@ -1095,7 +1095,7 @@ function renderPlot(){
 }
 
 render();
-const dockRevision='v30fb6c2a3f4a3b1a';
+const dockRevision='v23c25a67cf11ee5c';
 const dockAddress=location.hash.match(/^#taskdock-v2-([a-f0-9]{12})(?:-p(\d{1,5})(?:-i(\d{1,5}))?)?$/i);
 const token=dockAddress?.[1],fixedView=dockAddress?.[2]!==undefined;
 const root=document.documentElement,bar=document.querySelector('.taskdock-toggle');
@@ -1265,7 +1265,7 @@ function report(){
  if(!token)return;
  placeHandle();
  const dims=[innerWidth,innerHeight,bar.offsetWidth,bar.offsetHeight].map(n=>Math.round(n*devicePixelRatio)).join('-');
- const title='重要性排序 '+$('dockCount').textContent+ ' '+dockRevision+' [TC-'+token+'-'+mode+'-'+dims+']'+(reduced.matches?' RM':'')+positionCommand+sizeCommand+(fixedView?' C K':'');
+ const title='任务优先级 '+$('dockCount').textContent+ ' '+dockRevision+' [TC-'+token+'-'+mode+'-'+dims+']'+(reduced.matches?' RM':'')+positionCommand+sizeCommand+(fixedView?' C K':'');
  if(document.title!==title)document.title=title;
 }
 function updateCount(){
@@ -1376,7 +1376,7 @@ if(token){
   captureCenter();mode=mode==='F'?'E':'F';applyMode();
  };
  $('exitDock').onclick=()=>{
-  if(dirty()&&!confirm('有未保存的输入，仍要退出重要性排序吗？'))return;
+  if(dirty()&&!confirm('有未保存的输入，仍要退出任务优先级吗？'))return;
   stopTimers();mode='X';report();
  };
  reduced.addEventListener('change',report);

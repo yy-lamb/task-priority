@@ -8,7 +8,7 @@ const profile=path.resolve(dir,'../profile');
 fs.mkdirSync(profile,{recursive:true});
 app.setPath('userData',profile);app.setPath('sessionData',profile);
 app.setAppUserModelId('TaskPriority.Repo');
-app.setName('重要性排序');
+app.setName('任务优先级');
 app.commandLine.appendSwitch('disable-background-networking');
 protocol.registerSchemesAsPrivileged([{scheme:'taskdock',privileges:{standard:true,secure:true}}]);
 let win;
@@ -26,7 +26,7 @@ async function start(){
   return new Response(page,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','Content-Security-Policy':"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"}});
  });
  session.defaultSession.setPermissionRequestHandler((_wc,_p,cb)=>cb(false));
- win=new BaseWindow({show:false,minHeight:1,minWidth:1,thickFrame:false,backgroundMaterial:"none",transparent:true,icon:path.join(__dirname,"dock.ico"),frame:false,hasShadow:false,roundedCorners:false,autoHideMenuBar:true,skipTaskbar:true,alwaysOnTop:true,resizable:false,maximizable:false,minimizable:false,fullscreenable:false,backgroundColor:'#00000000',title:'重要性排序'});
+ win=new BaseWindow({show:false,minHeight:1,minWidth:1,thickFrame:false,backgroundMaterial:"none",transparent:true,icon:path.join(__dirname,"dock.ico"),frame:false,hasShadow:false,roundedCorners:false,autoHideMenuBar:true,skipTaskbar:true,alwaysOnTop:true,resizable:false,maximizable:false,minimizable:false,fullscreenable:false,backgroundColor:'#00000000',title:'任务优先级'});
  const view=new WebContentsView({webPreferences:{preload:path.join(__dirname,'preload.js'),sandbox:true,contextIsolation:true,nodeIntegration:false,backgroundThrottling:false,devTools:false}});
  win.setMinimumSize(1,1);
  win.contentView.addChildView(view);
