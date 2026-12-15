@@ -2,12 +2,14 @@
 const {app,BaseWindow,WebContentsView,protocol,ipcMain,session}=require('electron');
 const path=require('node:path'),fs=require('node:fs');
 const {controller}=require('./window'),{openStore}=require('./store'),{adapt,revision}=require('./page');
-const dir=path.join(app.getPath('appData'),'TaskPriorityRepo','data'),html=path.join(__dirname,'task-priority.html');
+// Keep portable installs self-contained and source installations in their existing folder.
+const home=app.isPackaged?path.dirname(process.execPath):path.join(app.getPath('appData'),'TaskPriorityRepo');
+const dir=path.join(home,'data'),html=path.join(__dirname,'task-priority.html');
 const url='taskdock://local/index.html';
 const profile=path.resolve(dir,'../profile');
 fs.mkdirSync(profile,{recursive:true});
 app.setPath('userData',profile);app.setPath('sessionData',profile);
-app.setAppUserModelId('TaskPriority.Repo');
+app.setAppUserModelId(app.isPackaged?'TaskPriority.Portable':'TaskPriority.Repo');
 app.setName('任务优先级');
 app.commandLine.appendSwitch('disable-background-networking');
 protocol.registerSchemesAsPrivileged([{scheme:'taskdock',privileges:{standard:true,secure:true}}]);
