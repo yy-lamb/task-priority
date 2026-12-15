@@ -1,43 +1,33 @@
-# 重要性排序 / Task Priority
+# 任务优先级 / Task Priority
 
 [中文](#中文) · [English](#english)
 
 ## 中文
 
-### 最快上手：免安装
+**免安装（最快）**：在仓库首页点 **Code → Download ZIP**，解压后双击 `task-priority.html`。不需要 Git 或 Node.js。
 
-在仓库首页点击 **Code → Download ZIP**，解压后双击 `task-priority.html`，用浏览器打开即可。不需要 Git 或 Node.js。
+**Windows 顶部下拉版**：已经装好桌面版的话，直接从快捷方式或双击 `任务优先级.exe` 启动，不用重装。GitHub 的 ZIP 只有源码，不含 EXE 或便携包。
 
-### Windows 顶部下拉版
-
-1. 安装 [Node.js LTS](https://nodejs.org/)。
-2. 在解压后的项目文件夹中打开终端（能看到 `package.json` 的那一层），运行：
+从源码运行桌面版：安装 [Node.js LTS](https://nodejs.org/)，在解压后包含 `package.json` 的文件夹里打开命令提示符，执行：
 
 ```cmd
 npm install
 npm start
 ```
 
-以后启动只需运行 `npm start`。仓库目前没有 `.exe` 安装包。
-
-按重要性和紧急程度排列任务，支持兴趣评分、完成状态和 JSON 导入／导出。首次打开是空白任务列表，数据保存在本机。
+以后启动只需 `npm start`。网页版与此源码启动的桌面版都从空白任务列表开始，不会自动导入已有任务。
 
 ## English
 
-### Quick start: no installation
+**No installation (fastest):** Click **Code → Download ZIP**, extract it, and double-click `task-priority.html`. No Git or Node.js required.
 
-On the repository page, click **Code → Download ZIP**. Extract the ZIP and double-click `task-priority.html` to open it in your browser. No Git or Node.js required.
+**Windows desktop dock:** If you already have the desktop app, use its shortcut or double-click `任务优先级.exe`. The GitHub ZIP contains source code only; it does not include an EXE or portable bundle.
 
-### Windows desktop dock
-
-1. Install [Node.js LTS](https://nodejs.org/).
-2. Open a terminal in the extracted folder containing `package.json` and run:
+To run the desktop dock from source, install [Node.js LTS](https://nodejs.org/), open Command Prompt in the extracted folder that contains `package.json`, and run:
 
 ```cmd
 npm install
 npm start
 ```
 
-After setup, run `npm start` to reopen the dock. There is no `.exe` installer in this repository.
-
-Sort tasks by importance and urgency, rate interest, track completion, and import or export JSON backups. The app starts with an empty task list and stores your tasks locally.
+After setup, run `npm start` to reopen the dock. The browser and source-built desktop versions start with an empty task list and do not automatically import existing tasks.
