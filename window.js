@@ -17,11 +17,11 @@ function controller(win,dir,view){
  const pref=fs.existsSync(file)?JSON.parse(fs.readFileSync(file,'utf8')):{width:800,height:700,anchor:5000,inset:null};
  let {width,height,anchor,inset}=pref;
  const hash='taskdock-v2-'+require('node:crypto').randomBytes(6).toString('hex')+'-p'+anchor+(inset==null?'':'-i'+inset);
- let progress=0,target=0,frame=null,last=0,barW=166,barH=32,previous='',pCmd='',sCmd='';
+ let progress=0,target=0,frame=null,last=0,barW=166,barH=32,extra=0,previous='',pCmd='',sCmd='';
  function draw(){
   if(win.isDestroyed())return;
   const area=screen.getPrimaryDisplay().workArea;
-  const w=Math.min(width,area.width-20),h=Math.min(height,area.height-16);
+  const w=Math.min(width,area.width-20),h=Math.min(height+extra,area.height-16);
   const half=barW/2,center=clamp(Math.round(area.width*anchor/10000),half,area.width-half);
   const margin=Math.min(10,center-half,area.width-center-half);
   const left=Math.round(clamp(center-clamp(inset??Math.floor(w/2),half,w-half),margin,area.width-margin-w));
@@ -54,6 +54,7 @@ function controller(win,dir,view){
   if(!s||!['E','F','X'].includes(s.mode))return;
   if(s.mode==='X'){win.close();return}
   barW=clamp(int(s.barW,166),100,300);barH=clamp(int(s.barH,32),26,64);
+  extra=clamp(int(s.drawerExtra,0),0,600);
   let save=false;
   if(s.positionCommand&&s.positionCommand!==pCmd){
    pCmd=s.positionCommand;anchor=clamp(int(s.anchor,anchor),0,10000);

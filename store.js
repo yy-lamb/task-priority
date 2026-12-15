@@ -1,6 +1,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path');
-const keys=['task-coordinate-v1','task-coordinate-completed-v1'];
+const notesKey='task-coordinate-reminders-v1';
+const keys=['task-coordinate-v1','task-coordinate-completed-v1',notesKey];
 // Write in the same directory so replacing the old version is atomic.
 function replace(file,bytes){
  const tmp=file+'.'+process.pid+'.tmp';
@@ -16,8 +17,8 @@ function validate(data){
 function openStore(dir){
  const file=path.join(dir,'tasks.json');
  fs.mkdirSync(dir,{recursive:true});
- if(!fs.existsSync(file))replace(file,JSON.stringify(Object.fromEntries(keys.map(key=>[key,'[]']))));
- let raw=fs.readFileSync(file,'utf8'),data=validate(JSON.parse(raw)),checkpoint=0;
+ if(!fs.existsSync(file))replace(file,JSON.stringify(Object.fromEntries(keys.map(key=>[key,key===notesKey?'':'[]']))));
+ let raw=fs.readFileSync(file,'utf8'),data=validate({[notesKey]:'',...JSON.parse(raw)}),checkpoint=0;
  return function access(op,key,value){
   if(/^task-coordinate-v1-probe-/.test(key))return null;
   if(!keys.includes(key))throw Error('unknown key');

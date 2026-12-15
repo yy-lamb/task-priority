@@ -1,7 +1,7 @@
 'use strict';
 const {app,BaseWindow,WebContentsView,protocol,ipcMain,session}=require('electron');
 const path=require('node:path'),fs=require('node:fs');
-const {controller}=require('./window'),{openStore}=require('./store'),{adapt}=require('./page');
+const {controller}=require('./window'),{openStore}=require('./store'),{adapt,revision}=require('./page');
 const dir=path.join(app.getPath('appData'),'TaskPriorityRepo','data'),html=path.join(__dirname,'task-priority.html');
 const url='taskdock://local/index.html';
 const profile=path.resolve(dir,'../profile');
@@ -20,7 +20,7 @@ process.on('uncaughtException',fail);
 async function start(){
  const store=openStore(dir);
  const read=()=>fs.readFileSync(html,'utf8');
- const page=adapt(read());
+ let source=read(),page=adapt(source),stamp=revision(source);
  protocol.handle('taskdock',req=>{
   if(req.url.split('#')[0]!==url)return new Response('',{status:404});
   return new Response(page,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','Content-Security-Policy':"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"}});
@@ -43,7 +43,21 @@ async function start(){
   try{if(!allowed(e))throw Error();e.returnValue={value:store(op,key,val)}}
   catch{e.returnValue={error:true}}
  });
-
+ ipcMain.handle('dock-revision',e=>{
+  if(!allowed(e))return stamp;
+  try{
+   const next=read();
+   if(next!==source){
+    const updated=adapt(next);source=next;page=updated;stamp=revision(source);
+   }
+  }catch{}
+  return stamp;
+ });
+ // Apply the same alpha to the clipped tab, panel and dialogs.
+ ipcMain.on('dock-opacity',(e,percent)=>{
+  if(allowed(e)&&!win.isDestroyed()&&Number.isInteger(percent)&&percent>=0&&percent<=75)
+   win.setOpacity(1-percent/100);
+ });
  ipcMain.on('dock-layout',(e,state)=>{if(allowed(e))ctl.layout(state)});
  await web.loadURL(url+'#'+ctl.hash);
  if(!await web.executeJavaScript("document.documentElement.classList.contains('taskdock-mode') && !loadFailed && storageOK"))throw Error('page not ready');

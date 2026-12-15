@@ -4,6 +4,10 @@
 
 **Not sure what to do first?** Sort tasks into a 3×3 grid by importance and urgency, then start in the top-left corner. On Windows, hover over the bar at the top of the screen to open it. Mark tasks complete, rate your interest, and import or export a backup.
 
+源码版支持跨格拖动、Remember 提醒、明暗主题和字号调节。Windows 悬挂条和面板可一起调节透明度，退出前会要求确认。已发布的便携包功能以对应版本说明为准。
+
+The source version adds drag-and-drop prioritization, Remember notes, light and dark themes, and text sizing. On Windows, opacity applies to both the tab and panel. Quitting requires confirmation. Portable builds may differ by release.
+
 ### 界面预览 / Preview
 
 收起：顶部只留一条。 / Collapsed: just a bar at the top.

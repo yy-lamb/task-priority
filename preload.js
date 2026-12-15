@@ -9,5 +9,7 @@ contextBridge.exposeInMainWorld('desktopDock',{
  getItem:key=>access('read',key),
  setItem:(key,value)=>access('write',key,value),
  removeItem:key=>access('remove',key),
- layout:state=>ipcRenderer.send('dock-layout',state)
+ setTransparency:percent=>ipcRenderer.send('dock-opacity',percent),
+ layout:state=>ipcRenderer.send('dock-layout',state),
+ revision:()=>ipcRenderer.invoke('dock-revision')
 });
