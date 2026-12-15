@@ -1,0 +1,12 @@
+node_modules/
+data/
+profile/
+.env*
+*.log
+*.bak
+*.zip
+tasks.json
+previous.json
+layout.json
+*backup*
+*备份*

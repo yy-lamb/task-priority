@@ -1,0 +1,13 @@
+{
+  "name": "task-coordinate",
+  "productName": "重要性排序",
+  "version": "4.0.0",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "45.7.0"
+  }
+}
